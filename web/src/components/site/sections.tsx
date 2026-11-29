@@ -6,8 +6,9 @@ import type {
 } from '@/content/types';
 import { ui } from '@/i18n/ui';
 import { Arrow, Icon } from '@/components/brand/Icon';
+import { FieldBand, PivotRings } from '@/components/brand/FieldTiles';
 import { Emblem } from '@/components/brand/Logo';
-import { BotanicalLineArt, BrandPattern, ContourLines } from '@/components/brand/Ornaments';
+import { BrandPattern, ContourLines } from '@/components/brand/Ornaments';
 import { Eyebrow } from './Eyebrow';
 import { ContactForm } from './ContactForm';
 import { InquiryLink } from './InquiryLink';
@@ -44,7 +45,8 @@ export function Hero({ s, ctx }: { s: HeroSection; ctx: Ctx }) {
       )}
       <div className="hero__overlay" />
       <div className="hero__dim" data-m="hero-dim" />
-      <div className="hero__art" data-m="draw" aria-hidden="true"><BotanicalLineArt stroke={0.45} /></div>
+      {/* Brand 2.0: pivot rings over the photo, the field band along the foot of the hero. */}
+      <div className="hero__rings" data-m="draw" aria-hidden="true"><PivotRings /></div>
       <div className="hero__inner">
         <Eyebrow dark motion="hero-in">{tx(f.eyebrow, lang)}</Eyebrow>
         <h1 className="hero__title">
@@ -59,6 +61,7 @@ export function Hero({ s, ctx }: { s: HeroSection; ctx: Ctx }) {
         </div>
       </div>
       <a href="#belief" className="hero__scroll" aria-label={t.scrollLabel}>{t.scroll}<span /></a>
+      <FieldBand className="hero__band" />
     </section>
   );
 }

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getPublishedContent, getSection, pick } from '@/content';
 import { isLang } from '@/content/types';
+import { FieldBand, PivotRings } from '@/components/brand/FieldTiles';
 import { CareersList } from '@/components/site/Careers';
 import { Chrome } from '@/components/site/Chrome';
 import { Eyebrow } from '@/components/site/Eyebrow';
@@ -39,11 +40,13 @@ export default async function CareersPage({ params }: PageProps<'/[lang]/careers
       <Chrome lang={lang} ctaLabel={pick(hero?.fields.primaryCta, lang) ?? ''} page="careers" careers />
       <main id="top">
         <section data-section="careers-hero" className="careers-hero" aria-labelledby="careers-h">
+          <div className="careers-hero__rings" data-m="draw" aria-hidden="true"><PivotRings /></div>
           <div className="careers-hero__inner">
             <Eyebrow dark>{t.eyebrow}</Eyebrow>
             <h1 id="careers-h" className="careers-hero__title">{t.title}</h1>
             {pick(settings.intro, lang) && <p className="careers-hero__intro">{pick(settings.intro, lang)}</p>}
           </div>
+          <FieldBand className="careers-hero__band" />
         </section>
         <section data-section="jobs" className="section careers">
           <div className="wrap">

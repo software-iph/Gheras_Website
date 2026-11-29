@@ -46,8 +46,8 @@ export default async function CareersPage({ params }: PageProps<'/[lang]/careers
             <h1 id="careers-h" className="careers-hero__title">{t.title}</h1>
             {pick(settings.intro, lang) && <p className="careers-hero__intro">{pick(settings.intro, lang)}</p>}
           </div>
-          <FieldBand className="careers-hero__band" />
         </section>
+        <FieldBand className="hero-band" />
         <section data-section="jobs" className="section careers">
           <div className="wrap">
             <CareersList lang={lang} jobs={jobs} general={settings.general} />

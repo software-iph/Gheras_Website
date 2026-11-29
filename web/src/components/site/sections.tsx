@@ -32,6 +32,7 @@ export function Hero({ s, ctx }: { s: HeroSection; ctx: Ctx }) {
   const media = getMedia(content, f.image.mediaId);
   const alt = pick(media?.alt, lang) ?? pick(f.image.alt, lang) ?? '';
   return (
+    <>
     <section aria-label={t.heroLabel} data-section="hero" className="hero">
       {media?.url ? (
         <div className="hero__photo" data-m="hero-photo">
@@ -45,7 +46,7 @@ export function Hero({ s, ctx }: { s: HeroSection; ctx: Ctx }) {
       )}
       <div className="hero__overlay" />
       <div className="hero__dim" data-m="hero-dim" />
-      {/* Brand 2.0: pivot rings over the photo, the field band along the foot of the hero. */}
+      {/* Brand 2.0: pivot rings over the photo (the field band follows below the hero). */}
       <div className="hero__rings" data-m="draw" aria-hidden="true"><PivotRings /></div>
       <div className="hero__inner">
         <Eyebrow dark motion="hero-in">{tx(f.eyebrow, lang)}</Eyebrow>
@@ -61,8 +62,10 @@ export function Hero({ s, ctx }: { s: HeroSection; ctx: Ctx }) {
         </div>
       </div>
       <a href="#belief" className="hero__scroll" aria-label={t.scrollLabel}>{t.scroll}<span /></a>
-      <FieldBand className="hero__band" />
     </section>
+    {/* The field band follows the full-screen photo, as its own strip below the hero. */}
+    <FieldBand className="hero-band" />
+    </>
   );
 }
 

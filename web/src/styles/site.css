@@ -230,9 +230,9 @@ a:hover > .cta-arrow, button:hover > .cta-arrow { transform: translateX(4px); }
   background: repeating-linear-gradient(135deg, #2A3526 0 14px, #303C2C 14px 28px);
 }
 .hero__photo img { width: 100%; height: 100%; object-fit: cover; }
-.hero__photo-label { position: absolute; inset-inline-end: var(--page-x); bottom: calc(var(--band-h) + 32px); white-space: nowrap; }
+.hero__photo-label { position: absolute; inset-inline-end: var(--page-x); bottom: 40px; white-space: nowrap; }
 @media (max-width: 767.98px) {
-  .hero__photo-label { white-space: normal; inset-inline-start: var(--page-x); bottom: calc(var(--band-h) + 20px); }
+  .hero__photo-label { white-space: normal; inset-inline-start: var(--page-x); bottom: 24px; }
 }
 .hero__overlay {
   position: absolute; inset: 0;
@@ -253,7 +253,6 @@ a:hover > .cta-arrow, button:hover > .cta-arrow { transform: translateX(4px); }
 }
 .hero__rings svg { display: block; width: 100%; height: 100%; }
 [dir='rtl'] .hero__rings svg { transform: scaleX(-1); }
-.hero__band { position: relative; flex-shrink: 0; }
 @media (max-width: 767.98px) {
   .hero__rings { width: 150vw; inset-inline-end: -75vw; opacity: .3; }
 }
@@ -645,8 +644,6 @@ textarea.input:lang(ar) { line-height: 1.8; }
 .jobs__general .apply { width: 100%; }
 
 /* ---------- Brand 2.0: field band (tiles always square and touching, no gaps or outlines) ---------- */
-:root { --band-h: calc(100vw / 24); }
-@media (max-width: 767.98px) { :root { --band-h: calc(100vw / 12); } }
 .field-band { display: grid; grid-template-columns: repeat(24, 1fr); width: 100%; line-height: 0; }
 .field-band__tile { display: block; width: 100%; height: auto; aspect-ratio: 1; }
 @media (max-width: 767.98px) {
@@ -662,4 +659,3 @@ textarea.input:lang(ar) { line-height: 1.8; }
 }
 .careers-hero__rings svg { display: block; width: 100%; height: 100%; }
 @media (max-width: 767.98px) { .careers-hero__rings { width: 140vw; inset-inline-end: -70vw; opacity: .28; } }
-.careers-hero__band { position: relative; }
